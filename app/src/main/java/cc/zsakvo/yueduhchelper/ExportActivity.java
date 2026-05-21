@@ -7,8 +7,8 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import cc.zsakvo.yueduhchelper.adapter.ExportBooksAdapter;
-import cc.zsakvo.yueduhchelper.bean.CacheBooks;
-import cc.zsakvo.yueduhchelper.bean.ExportChapter;
+import cc.zsakvo.yueduhchelper.model.BookInfo;
+import cc.zsakvo.yueduhchelper.model.ChapterInfo;
 import cc.zsakvo.yueduhchelper.listener.SyncChaptersListener;
 import cc.zsakvo.yueduhchelper.task.SyncChapters;
 import cc.zsakvo.yueduhchelper.utils.Divider;
@@ -42,7 +42,7 @@ public class ExportActivity extends AppCompatActivity implements SyncChaptersLis
     private Toolbar toolbar;
 
     private String cacheFilePath;
-    private List<ExportChapter> exportArray;
+    private List<ChapterInfo> exportArray;
     private ExportBooksAdapter adapter;
 
     private List<Boolean> flag;
@@ -92,7 +92,7 @@ public class ExportActivity extends AppCompatActivity implements SyncChaptersLis
         adapter = new ExportBooksAdapter(exportArray,flag);
         mRecyclerView.setAdapter(adapter);
 
-        CacheBooks cb = (CacheBooks) getIntent().getSerializableExtra("book");
+        BookInfo cb = (BookInfo) getIntent().getSerializableExtra("book");
         exportInfo = (TextView)findViewById(R.id.export_info);
         bookName = cb.getName();
         cacheFilePath = cb.getCachePath();
@@ -183,7 +183,7 @@ public class ExportActivity extends AppCompatActivity implements SyncChaptersLis
                 String[] a = cacheFiles.get(i).getName().split("/");
                 String[] b = a[a.length - 1].split("-");
                 String c = a[a.length - 1].replace(b[0] + "-", "").replace(".nb", "");
-                exportArray.add(new ExportChapter(c,false));
+                exportArray.add(new ChapterInfo(c,false));
                 flag.add(true);
             }
             exportInfo.setTextColor(getResources().getColor(R.color.colorAccent));

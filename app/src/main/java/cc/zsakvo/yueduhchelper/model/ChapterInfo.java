@@ -1,9 +1,17 @@
-package cc.zsakvo.yueduhchelper.bean;
+package cc.zsakvo.yueduhchelper.model;
 
-
-public class ExportChapter {
+/**
+ * 章节信息模型
+ */
+public class ChapterInfo {
 
     private String chapterInfo;
+    private boolean isChecked;
+
+    public ChapterInfo(String chapterInfo, boolean isChecked) {
+        this.chapterInfo = chapterInfo;
+        this.isChecked = isChecked;
+    }
 
     public void setChapterInfo(String chapterInfo) {
         this.chapterInfo = chapterInfo;
@@ -13,13 +21,6 @@ public class ExportChapter {
         isChecked = checked;
     }
 
-    private boolean isChecked;
-
-    public ExportChapter(String chapterInfo,boolean isChecked){
-        this.chapterInfo = chapterInfo;
-        this.isChecked = isChecked;
-    }
-
     public String getChapterInfo() {
         return chapterInfo;
     }
@@ -27,5 +28,4 @@ public class ExportChapter {
     public boolean isChecked() {
         return isChecked;
     }
-
 }

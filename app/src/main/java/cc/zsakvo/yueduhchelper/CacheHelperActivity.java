@@ -29,8 +29,8 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import cc.zsakvo.yueduhchelper.adapter.CacheBooksAdapter;
-import cc.zsakvo.yueduhchelper.bean.CacheBooks;
+import cc.zsakvo.yueduhchelper.adapter.BookInfoAdapter;
+import cc.zsakvo.yueduhchelper.model.BookInfo;
 import cc.zsakvo.yueduhchelper.listener.ReadCacheListener;
 import cc.zsakvo.yueduhchelper.listener.SyncBooksListener;
 import cc.zsakvo.yueduhchelper.listener.WriteFileListener;
@@ -48,7 +48,7 @@ public class CacheHelperActivity extends AppCompatActivity implements SyncBooksL
     private static final String TAG = "CacheHelperActivity";
     private Toolbar toolbar;
     private String myCachePath;
-    private CacheBooksAdapter adapter;
+    private BookInfoAdapter adapter;
 
     private List<String> bookNames = new ArrayList<>();
     private List<String> bookInfos = new ArrayList<>();
@@ -58,7 +58,7 @@ public class CacheHelperActivity extends AppCompatActivity implements SyncBooksL
     private StringBuilder bookContent;
     private String bookName;
 
-    private LinkedHashMap<String, CacheBooks> books;
+    private LinkedHashMap<String, BookInfo> books;
 
     private TextView tv_CacheInfo;
 
@@ -89,8 +89,8 @@ public class CacheHelperActivity extends AppCompatActivity implements SyncBooksL
         mRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         mRecyclerView.addItemDecoration(new Divider(this,36));
 
-        adapter = new CacheBooksAdapter(bookNames,bookInfos);
-        adapter.setOnItemClickListener(new CacheBooksAdapter.OnItemClickListener() {
+        adapter = new BookInfoAdapter(bookNames,bookInfos);
+        adapter.setOnItemClickListener(new BookInfoAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(View view, int position) {
                 showSingleChoiceDialog(position);
@@ -211,7 +211,7 @@ public class CacheHelperActivity extends AppCompatActivity implements SyncBooksL
 
 
     @Override
-    public void showBooks(LinkedHashMap<String, CacheBooks> books,int type) {
+    public void showBooks(LinkedHashMap<String, BookInfo> books,int type) {
 
         int booksNum;
         String syncType;
@@ -255,7 +255,7 @@ public class CacheHelperActivity extends AppCompatActivity implements SyncBooksL
         if (books != null && books.size() != 0) {
             for (String key : books.keySet()) {
                 bookKeys.add(key);
-                CacheBooks cb = books.get(key);
+                BookInfo cb = books.get(key);
                 assert cb != null;
                 bookNames.add(cb.getName());
                 bookInfos.add(cb.getCacheInfo());

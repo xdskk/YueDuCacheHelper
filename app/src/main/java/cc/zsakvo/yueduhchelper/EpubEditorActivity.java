@@ -3,7 +3,7 @@ package cc.zsakvo.yueduhchelper;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
-import cc.zsakvo.yueduhchelper.bean.CacheBooks;
+import cc.zsakvo.yueduhchelper.model.BookInfo;
 
 public class EpubEditorActivity extends AppCompatActivity {
 
@@ -14,7 +14,7 @@ public class EpubEditorActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_epub_editor);
 
-        CacheBooks cb = (CacheBooks) getIntent().getSerializableExtra("book");
+        BookInfo cb = (BookInfo) getIntent().getSerializableExtra("book");
         bookName = cb.getName();
     }
 }

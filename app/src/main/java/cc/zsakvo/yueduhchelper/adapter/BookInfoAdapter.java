@@ -12,13 +12,13 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import cc.zsakvo.yueduhchelper.R;
 
-public class CacheBooksAdapter extends RecyclerView.Adapter<CacheBooksAdapter.ViewHolder> implements View.OnClickListener{
+public class BookInfoAdapter extends RecyclerView.Adapter<BookInfoAdapter.ViewHolder> implements View.OnClickListener{
 
     private List<String> bookName = new ArrayList<>();
     private List<String> bookInfo = new ArrayList<>();
     private OnItemClickListener mOnItemClickListener = null;
 
-    public CacheBooksAdapter(List<String> bookName, List<String> bookInfo){
+    public BookInfoAdapter(List<String> bookName, List<String> bookInfo){
 
         this.bookName = bookName;
         this.bookInfo = bookInfo;

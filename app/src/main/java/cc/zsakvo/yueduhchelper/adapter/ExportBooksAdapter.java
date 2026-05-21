@@ -13,14 +13,14 @@ import java.util.List;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import cc.zsakvo.yueduhchelper.R;
-import cc.zsakvo.yueduhchelper.bean.ExportChapter;
+import cc.zsakvo.yueduhchelper.model.ChapterInfo;
 
 public class ExportBooksAdapter extends RecyclerView.Adapter{
 
-    private List<ExportChapter> mExport = new ArrayList<>();
+    private List<ChapterInfo> mExport = new ArrayList<>();
     private List<Boolean> flag;
 
-    public ExportBooksAdapter(List<ExportChapter> mExport,List<Boolean> flag){
+    public ExportBooksAdapter(List<ChapterInfo> mExport,List<Boolean> flag){
         this.mExport = mExport;
         this.flag = flag;
     }

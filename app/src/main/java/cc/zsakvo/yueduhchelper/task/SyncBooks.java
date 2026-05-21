@@ -13,14 +13,14 @@ import java.io.FileReader;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
-import cc.zsakvo.yueduhchelper.bean.CacheBooks;
+import cc.zsakvo.yueduhchelper.model.BookInfo;
 import cc.zsakvo.yueduhchelper.listener.SyncBooksListener;
 import cc.zsakvo.yueduhchelper.utils.SourceUtil;
 
 
 
 @SuppressWarnings("ALL")
-public class SyncBooks extends AsyncTask<String, Void, LinkedHashMap<String, CacheBooks>> {
+public class SyncBooks extends AsyncTask<String, Void, LinkedHashMap<String, BookInfo>> {
 
     private SyncBooksListener sbl;
 
@@ -30,7 +30,7 @@ public class SyncBooks extends AsyncTask<String, Void, LinkedHashMap<String, Cac
 
     private List<String> bookSourceList;
 
-    private List<CacheBooks> bookList;
+    private List<BookInfo> bookList;
 
     private String cachePath;
 
@@ -43,7 +43,7 @@ public class SyncBooks extends AsyncTask<String, Void, LinkedHashMap<String, Cac
     private HashMap<String,String> sourceHash;
 
     @Override
-    protected LinkedHashMap<String, CacheBooks> doInBackground(String... strings) {
+    protected LinkedHashMap<String, BookInfo> doInBackground(String... strings) {
         String autoBackupPath = strings[0]+"autoSave/myBookShelf.json";
         String backupPath = strings[0]+"myBookShelf.json";
         this.cachePath = strings[1];
@@ -84,8 +84,8 @@ public class SyncBooks extends AsyncTask<String, Void, LinkedHashMap<String, Cac
         }
     }
 
-    private LinkedHashMap<String, CacheBooks> syncFromCache(){
-        LinkedHashMap<String, CacheBooks> books = new LinkedHashMap<>();
+    private LinkedHashMap<String, BookInfo> syncFromCache(){
+        LinkedHashMap<String, BookInfo> books = new LinkedHashMap<>();
         File bookCache = new File(cachePath);
         for (File cacheDir:bookCache.listFiles()){
             String cacheName = cacheDir.getName();
@@ -98,7 +98,7 @@ public class SyncBooks extends AsyncTask<String, Void, LinkedHashMap<String, Cac
 //                String chapterName = chapterCacheName.replaceAll(".+?-|.nb","");
                 i++;
             }
-            CacheBooks cb = new CacheBooks();
+            BookInfo cb = new BookInfo();
             cb.setName(bookName);
             cb.setCacheNum(i);
             cb.setCachePath(cacheDir.getAbsolutePath());
@@ -119,8 +119,8 @@ public class SyncBooks extends AsyncTask<String, Void, LinkedHashMap<String, Cac
         return books;
     }
 
-    private LinkedHashMap<String, CacheBooks> readJson(File jsonFile) {
-        LinkedHashMap<String, CacheBooks> books = new LinkedHashMap<>();
+    private LinkedHashMap<String, BookInfo> readJson(File jsonFile) {
+        LinkedHashMap<String, BookInfo> books = new LinkedHashMap<>();
         try {
             FileReader r = new FileReader(jsonFile);
             BufferedReader br = new BufferedReader(r);
@@ -134,7 +134,7 @@ public class SyncBooks extends AsyncTask<String, Void, LinkedHashMap<String, Cac
             for (Object object:jsonArray){
                 JSONObject jsonBook = (JSONObject) JSONObject.toJSON(object);
                 JSONObject bookInfoBean = (JSONObject) JSONObject.toJSON(jsonBook.get("bookInfoBean"));
-                CacheBooks cacheBook = new CacheBooks();
+                BookInfo cacheBook = new BookInfo();
                 String name = bookInfoBean.get("name").toString();
                 String author = bookInfoBean.get("author").toString();
                 cacheBook.setName(name);
@@ -158,7 +158,7 @@ public class SyncBooks extends AsyncTask<String, Void, LinkedHashMap<String, Cac
 
 
     @Override
-    protected void onPostExecute(LinkedHashMap<String, CacheBooks> books) {
+    protected void onPostExecute(LinkedHashMap<String, BookInfo> books) {
         super.onPostExecute(books);
         sbl.showBooks(books,syncType);
     }
